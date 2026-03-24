@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Precision Calculator - Standalone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F5F5F7; color: #1D1D1F; }
+        input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.5); }
+    </style>
+</head>
+<body class="min-h-screen p-6 md:p-12">
+    <div class="max-w-2xl mx-auto">
+        <header class="mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-2">Age Calculator</h1>
+            <p class="text-lg text-gray-500">Standalone version of the Precision Age Calculator.</p>
+        </header>
+
+        <div class="bg-white rounded-3xl p-8 shadow-sm border border-gray-200 mb-8">
+            <div class="space-y-2">
+                <label class="text-xs font-semibold uppercase tracking-wider text-gray-400">Date of Birth</label>
+                <input type="date" id="dob" class="w-full bg-gray-100 border-none rounded-2xl py-4 px-6 focus:ring-2 focus:ring-blue-500 outline-none text-lg">
+            </div>
+        </div>
+
+        <div id="results" class="hidden space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-3xl p-8 shadow-sm border border-gray-200 text-center">
+                    <p id="years" class="text-5xl font-bold mb-2">0</p>
+                    <p class="text-xs font-medium text-gray-400 uppercase tracking-widest">Years</p>
+                </div>
+                <div class="bg-white rounded-3xl p-8 shadow-sm border border-gray-200 text-center">
+                    <p id="months" class="text-5xl font-bold mb-2">0</p>
+                    <p class="text-xs font-medium text-gray-400 uppercase tracking-widest">Months</p>
+                </div>
+                <div class="bg-white rounded-3xl p-8 shadow-sm border border-gray-200 text-center">
+                    <p id="days" class="text-5xl font-bold mb-2">0</p>
+                    <p class="text-xs font-medium text-gray-400 uppercase tracking-widest">Days</p>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-3xl p-8 shadow-sm border border-gray-200">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-6">Precise Breakdown</h3>
+                <div class="grid grid-cols-3 gap-4 text-center">
+                    <div><p id="hours" class="text-xl font-bold">0</p><p class="text-[10px] text-gray-400 uppercase">Hours</p></div>
+                    <div><p id="minutes" class="text-xl font-bold">0</p><p class="text-[10px] text-gray-400 uppercase">Minutes</p></div>
+                    <div><p id="seconds" class="text-xl font-bold">0</p><p class="text-[10px] text-gray-400 uppercase">Seconds</p></div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="mt-16 text-center text-xs text-gray-400 uppercase tracking-widest space-y-2">
+            <p>Precision Age Calculator &copy; 2026</p>
+            <p class="font-semibold text-gray-900">This Site is Developed by Abid Shanto</p>
+        </footer>
+    </div>
+
+    <script>
+        const dobInput = document.getElementById('dob');
+        const results = document.getElementById('results');
+        
+        function update() {
+            if (!dobInput.value) return;
+            const birth = new Date(dobInput.value);
+            const now = new Date();
+            if (birth > now) { results.classList.add('hidden'); return; }
+            results.classList.remove('hidden');
+
+            let years = now.getFullYear() - birth.getFullYear();
+            let months = now.getMonth() - birth.getMonth();
+            let days = now.getDate() - birth.getDate();
+
+            if (days < 0) {
+                months--;
+                const lastMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+                days += lastMonth.getDate();
+            }
+            if (months < 0) { years--; months += 12; }
+
+            document.getElementById('years').innerText = years;
+            document.getElementById('months').innerText = months;
+            document.getElementById('days').innerText = days;
+            document.getElementById('hours').innerText = now.getHours();
+            document.getElementById('minutes').innerText = now.getMinutes();
+            document.getElementById('seconds').innerText = now.getSeconds();
+        }
+
+        dobInput.addEventListener('change', update);
+        setInterval(update, 1000);
+    </script>
+</body>
+</html>
